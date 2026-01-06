@@ -1,6 +1,7 @@
 
 import React, { useState } from 'react';
 import { GoogleGenAI } from "@google/genai";
+import { SparklesIcon } from './Icons';
 
 const FortuneTeller: React.FC = () => {
   const [birthDate, setBirthDate] = useState('');
@@ -12,12 +13,28 @@ const FortuneTeller: React.FC = () => {
     direction: string;
   } | null>(null);
 
+  const getApiKey = (): string | undefined => {
+    // Try to get from window config (runtime)
+    if (typeof window !== 'undefined' && (window as any).APP_CONFIG?.GEMINI_API_KEY) {
+      return (window as any).APP_CONFIG.GEMINI_API_KEY;
+    }
+    // Fallback to build-time env variable
+    return process.env.API_KEY;
+  };
+
   const getFortune = async () => {
     if (!birthDate) return;
     setLoading(true);
     
     try {
-      const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        alert('⚠️ Tính năng AI chưa được cấu hình. Vui lòng liên hệ quản trị viên để thiết lập API Key cho Gemini AI.');
+        setLoading(false);
+        return;
+      }
+
+      const ai = new GoogleGenAI({ apiKey });
       const today = new Date().toLocaleDateString('vi-VN');
       
       const prompt = `Tôi sinh ngày ${birthDate}. Hôm nay là ngày ${today}. 
@@ -37,6 +54,7 @@ const FortuneTeller: React.FC = () => {
       setFortune(data);
     } catch (error) {
       console.error("Lỗi lấy quẻ bói:", error);
+      alert('Không thể kết nối với AI. Vui lòng thử lại sau.');
     } finally {
       setLoading(false);
     }
@@ -51,7 +69,7 @@ const FortuneTeller: React.FC = () => {
 
       <div className="relative z-10">
         <h3 className="text-xl font-black italic tracking-tighter mb-1 flex items-center gap-2">
-          <span className="text-2xl">✨</span> PHONG THỦY CẢI VẬN
+          <SparklesIcon className="w-6 h-6" size={24} /> PHONG THỦY CẢI VẬN
         </h3>
         <p className="text-[10px] text-purple-200 uppercase font-bold tracking-[0.2em] mb-6">Tử vi số học & Vận mệnh hàng ngày</p>
 

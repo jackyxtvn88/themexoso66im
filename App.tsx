@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { CalendarIcon } from './components/Icons';
 import Header from './components/Header';
 import PresenceBar from './components/PresenceBar';
 import LotteryDisplay from './components/LotteryDisplay';
@@ -126,7 +127,9 @@ const App: React.FC = () => {
                 ))
               ) : (
                 <div className="bg-white rounded-[32px] p-20 text-center border border-slate-100 shadow-sm">
-                  <div className="text-6xl mb-6">📅</div>
+                  <div className="flex justify-center mb-6">
+                    <CalendarIcon className="w-24 h-24 text-slate-300" size={96} />
+                  </div>
                   <h3 className="text-xl font-black text-slate-800 uppercase">Đang cập nhật...</h3>
                   <p className="text-slate-400 text-sm mt-2">Dữ liệu cho ngày đã chọn hiện chưa khả dụng.</p>
                 </div>
@@ -216,7 +219,7 @@ const App: React.FC = () => {
                <div className="space-y-4">
                   <h4 className="font-black text-xs uppercase tracking-widest text-slate-500">Thông tin</h4>
                   <ul className="text-sm font-bold text-slate-300 space-y-2">
-                    <li><a href="tel:0927099940" className="hover:text-red-500 transition-colors">Liên hệ hỗ trợ</a></li>
+                    <li><a href="tel:0927099940" className="hover:text-red-500 transition-colors">Liên hệ hỗ trợ: 0927.099.940</a></li>
                     <li><button onClick={() => scrollToSection('fortune-tell')} className="hover:text-red-500 transition-colors">Xin quẻ tài lộc</button></li>
                     <li><a href="#" className="hover:text-red-500 transition-colors">Chính sách</a></li>
                   </ul>

@@ -1,0 +1,72 @@
+--2026-01-03 05:30:06--  https://node.aapanel.com/install/4/mongodb.sh
+Resolving node.aapanel.com (node.aapanel.com)... 172.67.73.28, 104.26.10.85, 104.26.11.85, ...
+Connecting to node.aapanel.com (node.aapanel.com)|172.67.73.28|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 14075 (14K) [application/octet-stream]
+Saving to: ‘mongodb.sh’
+
+     0K .......... ...                                        100% 43.0M=0s
+
+2026-01-03 05:30:06 (43.0 MB/s) - ‘mongodb.sh’ saved [14075/14075]
+
+URL transformed to HTTPS due to an HSTS policy
+--2026-01-03 05:30:06--  https://node.aapanel.com/install/public.sh
+Resolving node.aapanel.com (node.aapanel.com)... 104.26.10.85, 172.67.73.28, 104.26.11.85, ...
+Connecting to node.aapanel.com (node.aapanel.com)|104.26.10.85|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 5745 (5.6K) [application/octet-stream]
+Saving to: ‘/www/server/panel/install/public.sh’
+
+     0K .....                                                 100% 46.4M=0s
+
+2026-01-03 05:30:06 (46.4 MB/s) - ‘/www/server/panel/install/public.sh’ saved [5745/5745]
+
+selecting download node...
+{"product": "Linux panel", "setup_path": "/www/server", "openlitespeed_path": "/usr/local", "language": "English", "title": "aaPanel Linux panel", "brand": "aaPanel", "root_path": "/www", "template": "default", "logs_path": "/www/wwwlogs", "home": "https://www.aapanel.com", "recycle_bin": true}
+--2026-01-03 05:30:22--  https://jp1-node.bt.cn/install/plugin/mongodb_en/mongodb_main.py
+Resolving jp1-node.bt.cn (jp1-node.bt.cn)... 45.76.53.20
+Connecting to jp1-node.bt.cn (jp1-node.bt.cn)|45.76.53.20|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 6746 (6.6K) [application/octet-stream]
+Saving to: ‘/www/server/panel/plugin/mongodb/mongodb_main.py’
+
+     0K ......                                                100% 3.58G=0s
+
+2026-01-03 05:30:23 (3.58 GB/s) - ‘/www/server/panel/plugin/mongodb/mongodb_main.py’ saved [6746/6746]
+
+--2026-01-03 05:30:23--  https://jp1-node.bt.cn/install/plugin/mongodb_en/index.html
+Resolving jp1-node.bt.cn (jp1-node.bt.cn)... 45.76.53.20
+Connecting to jp1-node.bt.cn (jp1-node.bt.cn)|45.76.53.20|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 10142 (9.9K) [text/html]
+Saving to: ‘/www/server/panel/plugin/mongodb/index.html’
+
+     0K .........                                             100%  161M=0s
+
+2026-01-03 05:30:23 (161 MB/s) - ‘/www/server/panel/plugin/mongodb/index.html’ saved [10142/10142]
+
+--2026-01-03 05:30:23--  https://jp1-node.bt.cn/install/plugin/mongodb_en/info.json
+Resolving jp1-node.bt.cn (jp1-node.bt.cn)... 45.76.53.20
+Connecting to jp1-node.bt.cn (jp1-node.bt.cn)|45.76.53.20|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 411 [application/json]
+Saving to: ‘/www/server/panel/plugin/mongodb/info.json’
+
+     0K                                                       100%  327M=0s
+
+2026-01-03 05:30:23 (327 MB/s) - ‘/www/server/panel/plugin/mongodb/info.json’ saved [411/411]
+
+--2026-01-03 05:30:23--  https://jp1-node.bt.cn/install/plugin/mongodb_en/icon.png
+Resolving jp1-node.bt.cn (jp1-node.bt.cn)... 45.76.53.20
+Connecting to jp1-node.bt.cn (jp1-node.bt.cn)|45.76.53.20|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 1240 (1.2K) [image/png]
+Saving to: ‘/www/server/panel/plugin/mongodb/icon.png’
+
+     0K .                                                     100%  618M=0s
+
+2026-01-03 05:30:24 (618 MB/s) - ‘/www/server/panel/plugin/mongodb/icon.png’ saved [1240/1240]
+
+cp: cannot create regular file '/www/server/panel/static/img/soft_ico/ico-mongodb.png': No such file or directory
+请到Mongodb插件设置进行版本切换！
+|-Successify --- Command executed! ---

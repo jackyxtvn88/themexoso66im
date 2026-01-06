@@ -30,9 +30,13 @@ const PredictionAI: React.FC = () => {
       const prediction = await getLotteryPrediction(input, messages);
       const aiMsg: ChatMessage = { role: 'assistant', content: prediction || 'Xin lỗi, tôi không thể xử lý yêu cầu lúc này.', timestamp: new Date() };
       setMessages(prev => [...prev, aiMsg]);
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
-      setMessages(prev => [...prev, { role: 'assistant', content: 'Hệ thống đang bận, vui lòng thử lại sau.', timestamp: new Date() }]);
+      let errorMessage = 'Hệ thống đang bận, vui lòng thử lại sau.';
+      if (error?.message === 'API_KEY_NOT_SET') {
+        errorMessage = '⚠️ Tính năng AI chưa được cấu hình. Vui lòng liên hệ quản trị viên để thiết lập API Key cho Gemini AI.';
+      }
+      setMessages(prev => [...prev, { role: 'assistant', content: errorMessage, timestamp: new Date() }]);
     } finally {
       setIsLoading(false);
     }

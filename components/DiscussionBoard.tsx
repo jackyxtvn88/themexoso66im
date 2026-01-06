@@ -3,6 +3,7 @@ import React, { useState, useMemo } from 'react';
 import { Region, User, Badge, UserRole } from '../types';
 import { REGIONS, WEEKDAYS, LOTTERY_SCHEDULE } from '../constants';
 import ShareMenu from './ShareMenu';
+import { DiamondIcon, FireIcon, StarIcon, PencilIcon, LockIcon, UnlockIcon, CommentIcon, BlockIcon, TrashIcon, BadgeIcon, HeartIcon, CrownIcon, ShieldIcon, ClockIcon, CheckIcon } from './Icons';
 
 interface Post {
   id: string;
@@ -29,9 +30,9 @@ interface DiscussionBoardProps {
   onAuthRequired: () => void;
 }
 
-const EXPERT_BADGE: Badge = { id: 'expert', label: 'Cao Thủ', icon: '💎', color: 'bg-blue-500', description: 'Tỷ lệ trúng số cực cao' };
-const POPULAR_BADGE: Badge = { id: 'popular', label: 'Thần Tài', icon: '🔥', color: 'bg-orange-500', description: 'Được cộng đồng yêu thích' };
-const ACTIVE_BADGE: Badge = { id: 'active', label: 'Năng Nổ', icon: '⭐', color: 'bg-green-500', description: 'Tích cực đóng góp ý kiến' };
+const EXPERT_BADGE: Badge = { id: 'expert', label: 'Cao Thủ', icon: 'diamond', color: 'bg-blue-500', description: 'Tỷ lệ trúng số cực cao' };
+const POPULAR_BADGE: Badge = { id: 'popular', label: 'Thần Tài', icon: 'fire', color: 'bg-orange-500', description: 'Được cộng đồng yêu thích' };
+const ACTIVE_BADGE: Badge = { id: 'active', label: 'Năng Nổ', icon: 'star', color: 'bg-green-500', description: 'Tích cực đóng góp ý kiến' };
 
 const DiscussionBoard: React.FC<DiscussionBoardProps> = ({ user, onAuthRequired }) => {
   const [activeRegion, setActiveRegion] = useState<Region>('MB');
@@ -210,7 +211,7 @@ const DiscussionBoard: React.FC<DiscussionBoardProps> = ({ user, onAuthRequired 
         <div className="flex flex-col md:flex-row justify-between items-center gap-6 relative z-10">
           <div>
             <h2 className="text-3xl font-black tracking-tighter uppercase italic flex items-center gap-3">
-              <span className="text-yellow-400">🔥</span> THẢO LUẬN KIM TIỀN
+              <FireIcon className="text-yellow-400" size={32} /> THẢO LUẬN KIM TIỀN
             </h2>
             <p className="text-yellow-200/60 text-[10px] font-bold uppercase tracking-[0.3em] mt-1">Giao lưu bộ số - Kết nối tài lộc</p>
           </div>
@@ -287,7 +288,7 @@ const DiscussionBoard: React.FC<DiscussionBoardProps> = ({ user, onAuthRequired 
                  <div className="absolute top-4 right-24 flex gap-2">
                     {post.status === 'pending' && (
                        <div className="bg-red-600 text-white text-[8px] font-black px-3 py-1 rounded-full uppercase tracking-widest flex items-center gap-1.5 shadow-lg animate-pulse">
-                          ⏳ ĐANG CHỜ DUYỆT
+                          <ClockIcon className="w-3 h-3" size={12} /> ĐANG CHỜ DUYỆT
                        </div>
                     )}
                  </div>
@@ -296,8 +297,8 @@ const DiscussionBoard: React.FC<DiscussionBoardProps> = ({ user, onAuthRequired 
                     <div className="flex items-center gap-3">
                        <div className="relative">
                           <img src={post.authorAvatar} className="w-12 h-12 rounded-2xl border-2 border-yellow-500/20 shadow-md" alt={post.authorName} />
-                          {post.authorRole === 'admin' && <span className="absolute -top-2 -left-2 text-lg drop-shadow-md">👑</span>}
-                          {post.authorRole === 'mod' && <span className="absolute -top-2 -left-2 text-lg drop-shadow-md">🛡️</span>}
+                          {post.authorRole === 'admin' && <div className="absolute -top-2 -left-2 drop-shadow-md"><CrownIcon className="w-5 h-5" size={20} /></div>}
+                          {post.authorRole === 'mod' && <div className="absolute -top-2 -left-2 drop-shadow-md"><ShieldIcon className="w-5 h-5" size={20} /></div>}
                        </div>
                        <div>
                           <div className="flex items-center gap-2">
@@ -324,14 +325,14 @@ const DiscussionBoard: React.FC<DiscussionBoardProps> = ({ user, onAuthRequired 
                                  onClick={() => handleApprove(post.id)}
                                  className="p-2 bg-green-500 text-white rounded-lg transition-all hover:bg-green-600"
                                >
-                                 ✅
+                                 <CheckIcon className="w-5 h-5" />
                                </button>
                             )}
                             <button 
                               onClick={() => handleEditClick(post)}
                               className="p-2 hover:bg-gray-100 rounded-lg transition-all text-gray-400 hover:text-blue-600"
                             >
-                              ✏️
+                              <PencilIcon className="w-5 h-5" />
                             </button>
                             {isOwner && (
                                <>
@@ -339,13 +340,13 @@ const DiscussionBoard: React.FC<DiscussionBoardProps> = ({ user, onAuthRequired 
                                   onClick={() => handleToggleLock(post.id)}
                                   className={`p-2 rounded-lg transition-all ${post.isLocked ? 'bg-yellow-500 text-white' : 'hover:bg-gray-100 text-gray-400 hover:text-yellow-600'}`}
                                 >
-                                  {post.isLocked ? '🔓' : '🔒'}
+                                  {post.isLocked ? <UnlockIcon className="w-5 h-5" /> : <LockIcon className="w-5 h-5" />}
                                 </button>
                                 <button 
                                   onClick={() => handleToggleComments(post.id)}
                                   className={`p-2 rounded-lg transition-all ${!post.allowComments ? 'bg-blue-600 text-white' : 'hover:bg-gray-100 text-gray-400 hover:text-blue-600'}`}
                                 >
-                                  {post.allowComments ? '💬' : '📵'}
+                                  {post.allowComments ? <CommentIcon className="w-5 h-5" /> : <BlockIcon className="w-5 h-5" />}
                                 </button>
                                </>
                             )}
@@ -353,13 +354,13 @@ const DiscussionBoard: React.FC<DiscussionBoardProps> = ({ user, onAuthRequired 
                               onClick={() => handleDeletePost(post)}
                               className="p-2 hover:bg-red-50 rounded-lg transition-all text-gray-400 hover:text-red-600"
                             >
-                              🗑️
+                              <TrashIcon className="w-5 h-5" />
                             </button>
                          </div>
                        )}
 
                        <div className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-gray-100 shadow-sm">
-                          <span className="text-red-500 text-xs">❤️</span>
+                          <HeartIcon className="w-4 h-4 text-red-500" />
                           <span className="text-[10px] font-black text-gray-600">{post.likes}</span>
                        </div>
                     </div>

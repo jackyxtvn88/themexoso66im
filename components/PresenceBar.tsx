@@ -1,14 +1,15 @@
 
 import React, { useState, useEffect } from 'react';
 import { User, Badge } from '../types';
+import { BadgeIcon, LightningIcon } from './Icons';
 
 interface PresenceBarProps {
   currentUser: User | null;
 }
 
-const EXPERT_BADGE: Badge = { id: 'expert', label: 'Cao Thủ', icon: '💎', color: 'bg-blue-500', description: 'Tỷ lệ trúng số cực cao' };
-const POPULAR_BADGE: Badge = { id: 'popular', label: 'Thần Tài', icon: '🔥', color: 'bg-orange-500', description: 'Được cộng đồng yêu thích' };
-const ACTIVE_BADGE: Badge = { id: 'active', label: 'Năng Nổ', icon: '⭐', color: 'bg-green-500', description: 'Tích cực đóng góp ý kiến' };
+const EXPERT_BADGE: Badge = { id: 'expert', label: 'Cao Thủ', icon: 'diamond', color: 'bg-blue-500', description: 'Tỷ lệ trúng số cực cao' };
+const POPULAR_BADGE: Badge = { id: 'popular', label: 'Thần Tài', icon: 'fire', color: 'bg-orange-500', description: 'Được cộng đồng yêu thích' };
+const ACTIVE_BADGE: Badge = { id: 'active', label: 'Năng Nổ', icon: 'star', color: 'bg-green-500', description: 'Tích cực đóng góp ý kiến' };
 
 const PresenceBar: React.FC<PresenceBarProps> = ({ currentUser }) => {
   const [counts, setCounts] = useState({
@@ -86,7 +87,9 @@ const PresenceBar: React.FC<PresenceBarProps> = ({ currentUser }) => {
                   alt={member.name} 
                 />
                 {member.badges.length > 0 && (
-                   <span className="absolute -top-1 -right-1 text-[8px] filter drop-shadow-sm">{member.badges[0].icon}</span>
+                   <div className="absolute -top-1 -right-1 filter drop-shadow-sm">
+                     <BadgeIcon badgeId={member.badges[0].id} className="w-4 h-4" size={16} />
+                   </div>
                 )}
                 <span className="absolute bottom-0 right-0 w-2 h-2 bg-green-500 border border-white rounded-full"></span>
               </div>
@@ -108,8 +111,8 @@ const PresenceBar: React.FC<PresenceBarProps> = ({ currentUser }) => {
         </div>
 
         <div className="hidden xl:block bg-yellow-50 px-4 py-1.5 rounded-full border border-yellow-100">
-           <p className="text-[10px] font-black text-yellow-700 uppercase tracking-tight">
-             ⚡ <span className="animate-pulse">Thông báo:</span> <span className="text-red-600">Thành viên {onlineMembers[0].name} vừa dự đoán chính xác Giải Đặc Biệt!</span>
+           <p className="text-[10px] font-black text-yellow-700 uppercase tracking-tight flex items-center gap-1">
+             <LightningIcon className="w-4 h-4 text-yellow-600" /> <span className="animate-pulse">Thông báo:</span> <span className="text-red-600">Thành viên {onlineMembers[0].name} vừa dự đoán chính xác Giải Đặc Biệt!</span>
            </p>
         </div>
 

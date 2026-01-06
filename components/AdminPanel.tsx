@@ -1,5 +1,6 @@
 
 import React, { useState } from 'react';
+import { ChartIcon, ShieldIcon } from './Icons';
 import { User } from '../types';
 
 interface Member {
@@ -76,7 +77,7 @@ const AdminPanel: React.FC<{ onClose: () => void, user: User | null }> = ({ onCl
             onClick={() => setActiveTab('stats')}
             className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl transition-all font-bold text-sm ${activeTab === 'stats' ? 'bg-yellow-500 text-[#0f172a] shadow-xl' : 'text-gray-400 hover:bg-white/5'}`}
           >
-            <span>📈</span> Thống kê
+            <ChartIcon className="w-5 h-5" /> Thống kê
           </button>
           <button 
             onClick={() => setActiveTab('members')}
@@ -95,7 +96,7 @@ const AdminPanel: React.FC<{ onClose: () => void, user: User | null }> = ({ onCl
               onClick={() => setActiveTab('security')}
               className={`w-full flex items-center gap-4 px-6 py-4 rounded-2xl transition-all font-bold text-sm ${activeTab === 'security' ? 'bg-red-600 text-white shadow-xl' : 'text-gray-400 hover:bg-white/5'}`}
             >
-              <span>🛡️</span> Bảo mật Hệ thống
+              <ShieldIcon className="w-5 h-5" /> Bảo mật Hệ thống
             </button>
           )}
         </nav>

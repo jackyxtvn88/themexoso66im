@@ -7,8 +7,8 @@ interface AdminLoginProps {
   onSuccess: (user: User) => void;
 }
 
-const EXPERT_BADGE: Badge = { id: 'expert', label: 'Cao Thủ', icon: '💎', color: 'bg-blue-500', description: 'Tỷ lệ trúng số cực cao' };
-const POPULAR_BADGE: Badge = { id: 'popular', label: 'Thần Tài', icon: '🔥', color: 'bg-orange-500', description: 'Được cộng đồng yêu thích' };
+const EXPERT_BADGE: Badge = { id: 'expert', label: 'Cao Thủ', icon: 'diamond', color: 'bg-blue-500', description: 'Tỷ lệ trúng số cực cao' };
+const POPULAR_BADGE: Badge = { id: 'popular', label: 'Thần Tài', icon: 'fire', color: 'bg-orange-500', description: 'Được cộng đồng yêu thích' };
 
 const AdminLogin: React.FC<AdminLoginProps> = ({ onClose, onSuccess }) => {
   const [username, setUsername] = useState('');

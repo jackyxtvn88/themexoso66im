@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { CrystalBallIcon, CalendarIcon } from './Icons';
 import { generateMockResult } from '../services/mockData';
 import { Region, LotteryResult } from '../types';
 import { PRIZE_NAMES, LOTTERY_SCHEDULE, WEEKDAYS } from '../constants';
@@ -101,7 +102,7 @@ const Simulator: React.FC = () => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-black text-gray-800 flex items-center gap-2">
-              <span className="text-3xl">🔮</span> QUAY THỬ ĐA ĐÀI
+              <CrystalBallIcon className="w-8 h-8" size={32} /> QUAY THỬ ĐA ĐÀI
             </h2>
             <p className="text-gray-500 text-sm font-medium italic">Hệ thống quay thử đồng thời tất cả các đài mở thưởng trong ngày</p>
           </div>
@@ -138,7 +139,7 @@ const Simulator: React.FC = () => {
           </div>
           
           <div className="w-full sm:flex-1 p-3 bg-blue-50 border border-blue-100 rounded-xl flex items-center gap-3">
-             <div className="text-xl">📅</div>
+             <CalendarIcon className="w-6 h-6 text-blue-600" size={24} />
              <div className="flex-1">
                 <p className="text-[10px] font-black text-blue-400 uppercase tracking-widest">Lịch mở thưởng {selectedDayName}</p>
                 <p className="text-xs font-bold text-blue-900">

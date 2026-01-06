@@ -2,14 +2,30 @@
 import { GoogleGenAI } from "@google/genai";
 import { ChatMessage } from "../types";
 
-// Initialize the GoogleGenAI client using the API key from environment variables.
-const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+// Get API key from runtime config or build-time env
+const getApiKey = (): string | undefined => {
+  // Try to get from window config (runtime)
+  if (typeof window !== 'undefined' && (window as any).APP_CONFIG?.GEMINI_API_KEY) {
+    return (window as any).APP_CONFIG.GEMINI_API_KEY;
+  }
+  // Fallback to build-time env variable
+  return process.env.API_KEY;
+};
 
 /**
  * Gets a lottery prediction from the Gemini AI model.
  * Incorporates chat history and formats it for the model.
  */
 export const getLotteryPrediction = async (userPrompt: string, history: ChatMessage[]) => {
+  const apiKey = getApiKey();
+  
+  if (!apiKey) {
+    throw new Error('API_KEY_NOT_SET');
+  }
+
+  // Initialize the GoogleGenAI client with the API key
+  const ai = new GoogleGenAI({ apiKey });
+
   // Map history to the format required by the GenAI SDK.
   const contents = history.map(msg => ({
     role: msg.role === 'user' ? 'user' : 'model',
